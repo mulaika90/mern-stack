@@ -1,0 +1,11 @@
+flowchart LR
+  Browser[React and Vite dashboard] -->|HTTP with auth cookie| API[Express API]
+  Browser -->|Server-Sent Events| Events[SSE event stream]
+  API --> Mongo[(MongoDB)]
+  API -->|Provider document upload| ImageKit[ImageKit]
+  API -->|Notifications and booking events| Events
+  API --> Auth[JWT and role middleware]
+  Auth --> API
+  Browser --> Customer[Customer workflows]
+  Browser --> Provider[Provider workflows]
+  Browser --> Admin[Admin dashboard]

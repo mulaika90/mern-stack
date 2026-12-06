@@ -1,0 +1,151 @@
+{
+  "info": {
+    "name": "Sahulat API",
+    "description": "Core authentication, provider, booking, wallet, and notification workflows. Log in first; Postman stores the HTTP-only auth cookie.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "bookingId", "value": "replace-with-booking-id" },
+    { "key": "providerId", "value": "replace-with-provider-id" },
+    { "key": "providerPassword", "value": "set-a-private-initial-password" },
+    { "key": "seedPassword", "value": "set-from-local-env" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"username\":\"Customer\",\"email\":\"customer@example.com\",\"password\":\"ChangeThis123!\",\"role\":\"customer\"}" },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Log in",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"identity\":\"customer@sahulat.demo\",\"password\":\"{{seedPassword}}\"}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Current user",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create booking (customer)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"serviceType\":\"Home service\",\"address\":\"Gulshan-e-Iqbal, Karachi\",\"area\":\"Karachi\",\"scheduledAt\":\"2030-01-15T10:00:00.000Z\",\"notes\":\"Demo request\"}" },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "List bookings",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bookings" }
+        },
+        {
+          "name": "Accept booking (verified provider)",
+          "request": { "method": "POST", "url": "{{baseUrl}}/bookings/{{bookingId}}/accept" }
+        },
+        {
+          "name": "Update status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"status\":\"On the way\"}" },
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/status"
+          }
+        },
+        {
+          "name": "Pay completed booking (customer)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Idempotency-Key", "value": "{{$guid}}" }],
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/pay"
+          }
+        },
+        {
+          "name": "Get receipt",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bookings/{{bookingId}}/receipt" }
+        },
+        {
+          "name": "Admin dashboard",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bookings/admin/dashboard?status=Completed&area=Karachi" }
+        }
+      ]
+    },
+    {
+      "name": "Provider and notifications",
+      "item": [
+        {
+          "name": "List verified providers (customer)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bookings/providers" }
+        },
+        {
+          "name": "List provider applications (admin)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bookings/admin/providers" }
+        },
+        {
+          "name": "Add provider (admin, pending verification)",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "username", "value": "New Provider", "type": "text" },
+                { "key": "email", "value": "provider@example.com", "type": "text" },
+                { "key": "password", "value": "{{providerPassword}}", "type": "text" },
+                { "key": "serviceType", "value": "Home service", "type": "text" },
+                { "key": "city", "value": "Karachi", "type": "text" },
+                { "key": "document", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{baseUrl}}/bookings/admin/providers"
+          }
+        },
+        {
+          "name": "Verify provider (admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"status\":\"verified\"}" },
+            "url": "{{baseUrl}}/bookings/admin/providers/{{providerId}}"
+          }
+        },
+        {
+          "name": "Upload provider verification document",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "document", "type": "file", "src": "" }
+              ]
+            },
+            "url": "{{baseUrl}}/auth/provider-documents"
+          }
+        },
+        {
+          "name": "List notifications",
+          "request": { "method": "GET", "url": "{{baseUrl}}/notifications" }
+        },
+        {
+          "name": "Mark all notifications read",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/notifications/read" }
+        }
+      ]
+    }
+  ]
+}
