@@ -1,4 +1,5 @@
-const API_URL = "https://mern-stack-one-psi.vercel.app/api";
+const API_URL =
+  import.meta.env.VITE_API_URL || "https://mern-stack-one-psi.vercel.app/api";
 async function submitAuthRequest(endpoint, payload) {
   let response;
   const isFormData = payload instanceof FormData;
