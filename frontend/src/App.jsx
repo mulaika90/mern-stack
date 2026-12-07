@@ -306,7 +306,8 @@ export default function App() {
       .catch((requestError) => setBookingError(requestError.message));
     refreshNotifications();
 
-    const eventsUrl = `${(import.meta.env.VITE_API_URL || "http://localhost:3000/api").replace(/\/$/, "")}/events`;
+const eventsUrl =
+  import.meta.env.VITE_API_URL || "https://mern-stack-one-psi.vercel.app/api";
     const eventSource = new EventSource(eventsUrl, { withCredentials: true });
     let hasOpened = false;
     eventSource.onopen = () => {
