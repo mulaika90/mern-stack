@@ -1,5 +1,5 @@
-const API_URL =
-  import.meta.env.VITE_API_URL || "https://mern-stack-one-psi.vercel.app/api";
+import { API_URL } from "./config.js";
+
 async function request(path, options = {}) {
   const response = await fetch(`${API_URL}${path}`, {
     credentials: "include",

@@ -36,7 +36,7 @@ async function listServiceCategories(req, res) {
     return res.status(200).json({ categories: storedCount ? categories : defaultCategories });
   } catch (error) {
     console.error("List service categories error:", error);
-    return res.status(500).json({ message: "Could not load service categories" });
+    return res.status(200).json({ categories: defaultCategories });
   }
 }
 

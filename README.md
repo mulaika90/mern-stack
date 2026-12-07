@@ -61,3 +61,9 @@ VITE_API_URL=http://localhost:3000/api
 ## Environment Variables
 
 Never commit `.env` files or real API keys. Use [Backend-Batch-18/class8/.env.example](Backend-Batch-18/class8/.env.example) as the backend template.
+
+## Vercel Deployment
+
+Deploy the backend as a separate Vercel project with its root directory set to `Backend-Batch-18/class8`. Configure `MONGODB_URI`, `JWT_SECRET` (at least 32 characters), and `FRONTEND_URL` in the backend project's environment variables.
+
+For the frontend Vercel project, set `VITE_API_URL` to the backend deployment URL followed by `/api` (for example, `https://your-backend.vercel.app/api`) and redeploy. Do not set it to `localhost` for a hosted frontend.

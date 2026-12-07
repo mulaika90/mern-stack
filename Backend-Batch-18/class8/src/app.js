@@ -15,9 +15,14 @@ import { getLiveDashboardStats } from "./services/dashboard-stats.service.js";
 const app = express();
 app.set("realtime", realtime);
 
-const allowedOrigins = new Set([
-  process.env.FRONTEND_URL || "http://localhost:5173"
-]);
+const allowedOrigins = new Set(
+  [
+    process.env.FRONTEND_URL?.replace(/\/+$/, ""),
+    "https://h-three-mu.vercel.app",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+  ].filter(Boolean)
+);
 
 if (process.env.NODE_ENV !== "production") {
   allowedOrigins.add("http://localhost:5173");
