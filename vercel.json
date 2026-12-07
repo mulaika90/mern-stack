@@ -5,7 +5,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://final-hackathon-of-mern-stack-wark.vercel.app/api/$1"
+      "destination": "https://mern-stack-one-psi.vercel.app/api/$1"
     },
     {
       "source": "/(.*)",
