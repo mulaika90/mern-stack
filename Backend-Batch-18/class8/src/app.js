@@ -17,8 +17,11 @@ app.set("realtime", realtime);
 
 const allowedOrigins = new Set(
   [
-    process.env.FRONTEND_URL?.replace(/\/+$/, ""),
+    ...(process.env.FRONTEND_URL || "")
+      .split(",")
+      .map((origin) => origin.trim().replace(/\/+$/, "")),
     "https://h-three-mu.vercel.app",
+    "https://h-exdruatg9-mulaikasalman456-7131.vercel.app",
     "http://localhost:5173",
     "http://127.0.0.1:5173"
   ].filter(Boolean)
