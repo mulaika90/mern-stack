@@ -66,4 +66,4 @@ Never commit `.env` files or real API keys. Use [Backend-Batch-18/class8/.env.ex
 
 Deploy the backend as a separate Vercel project with its root directory set to `Backend-Batch-18/class8`. Configure `MONGODB_URI`, `JWT_SECRET` (at least 32 characters), and `FRONTEND_URL` in the backend project's environment variables.
 
-Set `VITE_API_URL` to `http://localhost:3000/api` for development and `https://final-hackathon-of-mern-stack-wark.vercel.app/api` for production. The frontend configuration rejects localhost URLs in production and falls back to the deployed backend. Keep `credentials: "include"` enabled for cookie-based authentication.
+Set `VITE_API_URL` to `http://localhost:3000/api` for development and `https://final-hackathon-of-mern-stack-wark.vercel.app/api` for production. The Vite build validates the production URL and falls back to the deployed backend instead of bundling a localhost URL. Set the same production value in Vercel's project environment variables, then redeploy.
