@@ -66,4 +66,4 @@ Never commit `.env` files or real API keys. Use [Backend-Batch-18/class8/.env.ex
 
 Deploy the backend as a separate Vercel project with its root directory set to `Backend-Batch-18/class8`. Configure `MONGODB_URI`, `JWT_SECRET` (at least 32 characters), and `FRONTEND_URL` in the backend project's environment variables.
 
-For the frontend Vercel project, set `VITE_API_URL` to the backend deployment URL followed by `/api` (for example, `https://your-backend.vercel.app/api`) and redeploy. Do not set it to `localhost` for a hosted frontend.
+The frontend Vercel configuration proxies `/api/*` to the backend so authentication cookies stay same-origin. Leave `VITE_API_URL` unset or set it to `/api`, then redeploy the frontend after changing the proxy or backend deployment URL.

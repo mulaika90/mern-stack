@@ -48,7 +48,7 @@ function publicUser(user) {
 
 function getFrontendRedirect(query = {}) {
     const frontendURL =
-        process.env.FRONTEND_URL || "http://localhost:5173";
+        process.env.FRONTEND_URL?.split(",")[0].trim() || "http://localhost:5173";
 
     const redirectUrl = new URL("/", frontendURL);
 
